@@ -61,6 +61,13 @@ input.num::placeholder{color:#5F6578;font-weight:500}
 input.num:focus{outline:2px solid var(--accent);border-color:transparent}
 .unit{font-size:11px;color:var(--mute);text-align:center;margin-top:-4px}
 .check{height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--mute);font-size:20px;font-weight:800;cursor:pointer}
+.setrow .was{grid-column:2/5;font-size:11px;color:var(--mute);margin-top:-4px;text-align:center}
+.target{background:var(--card2);border-radius:12px;padding:10px 12px;margin:2px 0 8px}
+.tgt-main{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--mute)}
+.tgt-main b{font-size:17px}
+.tgt-sub{font-size:12px;color:var(--mute);margin-top:3px}
+.tgt-sub .up{color:var(--green);font-weight:700}
+.tgt-sub .first{color:var(--yellow)}
 .labels{display:grid;grid-template-columns:22px 1fr 14px 1fr 48px;gap:8px;margin-top:8px;color:var(--mute);font-size:11px;text-align:center}
 .actions{display:flex;gap:8px;margin:6px 0 10px}
 button.primary{flex:1;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;color:#12141A}
@@ -213,8 +220,75 @@ const PROGRAM=[
   {key:'U1',title:'상체 A',sub:'가슴 · 등',color:'var(--red)', ex:['chestPress','latPull','shoulderPress','cableRow','lateral','pushdown']},
   {key:'L1',title:'하체 A',sub:'허벅지 앞',color:'var(--green)', ex:['goblet','legPress','legExt','lyingCurl','calf','abCrunch']},
   {key:'U2',title:'상체 B',sub:'등 · 어깨 · 팔',color:'var(--blue)', ex:['inclineDB','machineRow','pecDeck','facePull','dbCurl','ohExt']},
-  {key:'L2',title:'하체 B',sub:'엉덩이 · 허벅지 뒤',short:'엉덩이',color:'var(--yellow)', ex:['rdl','legPressHigh','seatedCurl','hipThrust','backExt','plank']}
+  {key:'L2',title:'하체 B',sub:'엉덩이 · 허벅지 뒤',short:'엉덩이',color:'var(--yellow)', ex:['rdl','legPressHigh','seatedCurl','hipThrust','abductor','plank']}
 ];
+
+/* ---------- 헬스보이짐 광교점 기구에 맞춘 수정 ----------
+   근거: 공식 블로그 healthboygym79 (2024-05 소개 글, 2024-10 기구 영상, 2024-12~2026-04 시설 사진),
+   2026-07 회원 후기. 조사 기준 2026-11-30. 기구가 빠졌거나 바뀌었으면 gym 문구만 고친다. */
+const PLATE='원판식 머신입니다. 무게 칸에는 양쪽에 끼운 원판 합계를 적습니다(기구 자체 무게는 빼고).';
+Object.assign(EX.chestPress,{gym:'뉴텍 체스트 프레스 (핀식)',alt:'익숙해지면 아틀란티스 컨버징 플랫, 로저스 펜듈럼 체스트 프레스(원판식)로 바꿔도 됩니다.'});
+Object.assign(EX.latPull,{gym:'테크노짐 랫풀다운 (핀식)',alt:'파나타 슈퍼 랫 머신(원판식)도 있습니다.'});
+Object.assign(EX.shoulderPress,{gym:'뉴텍 숄더 프레스',alt:'아틀란티스 컨버징 숄더(원판식)로 바꿔도 됩니다.'});
+Object.assign(EX.cableRow,{n:'로우 로우 머신',img:'Seated_Cable_Rows',eq:'등 · 앉아서 낮은 손잡이를 배로 당기는 머신',gym:'파나타 슈퍼 로우로우 (원판식)',
+  find:'가슴 패드 없이 앉아서 낮은 위치의 손잡이를 배꼽 쪽으로 당기는 파나타 머신입니다. '+PLATE,alt:'로저스 3-웨이 로우(원판식)나 케이블 머신 낮은 도르래로 대신할 수 있습니다.',inc:5});
+Object.assign(EX.lateral,{gym:'덤벨 (1~60kg)'});
+Object.assign(EX.pushdown,{gym:'프리모션 듀얼 케이블 또는 멀티 케이블 + 로프'});
+Object.assign(EX.goblet,{gym:'덤벨 (1~60kg)'});
+Object.assign(EX.legPress,{gym:'아틀란티스 파워 레그 프레스 (45도, 원판식)',find:'비스듬히 누워 큰 발판을 미는 45도 레그 프레스입니다. '+PLATE,alt:'처음이 부담스러우면 뉴텍 시티드 레그 프레스(핀식, 앉아서 미는 방식)로 시작해도 됩니다.',inc:10});
+Object.assign(EX.legExt,{gym:'레그 익스텐션 (뉴텍 구역, 핀식)'});
+Object.assign(EX.lyingCurl,{gym:'뉴텍 라잉 레그 컬 (핀식)'});
+Object.assign(EX.calf,{n:'레그 프레스 카프 레이즈',img:'Calf_Press_On_The_Leg_Press_Machine',eq:'종아리 · 레그 프레스 발판 끝을 발끝으로 밀기',gym:'아틀란티스 레그 프레스 (원판식)',
+  find:'광교점에서는 종아리 전용 머신을 확인하지 못해서, 레그 프레스 다음에 같은 기구에서 이어서 합니다. 발 앞쪽만 발판 아래 끝에 걸치고 발목만 움직입니다. 무게는 레그 프레스보다 가볍게 합니다.',
+  tips:['무릎은 살짝 굽힌 채로 고정하고 발목만 움직입니다.','뒤꿈치를 최대한 내렸다가 끝까지 밉니다.','안전 손잡이(잠금 장치)를 풀기 전에 발 위치를 먼저 잡습니다.'],inc:10});
+Object.assign(EX.abCrunch,{n:'케이블 크런치',img:'Cable_Crunch',eq:'복근 · 위쪽 케이블 + 로프, 무릎 꿇고',gym:'프리모션 듀얼 케이블 또는 멀티 케이블',
+  find:'케이블 도르래를 높게 두고 로프를 잡은 채 무릎을 꿇고 앉아, 상체를 아래로 말아 숙입니다. 광교점에서는 복근 전용 머신을 확인하지 못했습니다.',
+  tips:['로프를 머리 양옆에 고정하고 팔은 움직이지 않습니다.','엉덩이로 앉는 것이 아니라 갈비뼈를 골반 쪽으로 말아 내립니다.','숨을 내쉬면서 숙입니다.'],inc:5});
+Object.assign(EX.inclineDB,{gym:'인클라인 벤치 + 덤벨',alt:'파나타 듀얼 시스템 어퍼, 아틀란티스 컨버징 인클라인(원판식)도 있습니다.'});
+Object.assign(EX.machineRow,{n:'하이 로우 머신',img:'Leverage_High_Row',eq:'등 위, 넓이 · 앉아서 위에서 아래로 당기는 머신',gym:'파나타 슈퍼 하이로우 (원판식)',
+  find:'앉아서 허벅지를 고정하고, 앞 위쪽 손잡이를 아래 뒤로 당기는 파나타 머신입니다. 2026-04 시설 사진에서도 확인된 기구입니다. '+PLATE,
+  tips:['가슴을 펴고, 팔꿈치를 옆구리 아래 뒤쪽으로 끌어내립니다.','끝에서 견갑골을 모으고 1초 멈춥니다.','올라갈 때 등이 늘어나는 느낌이 날 때까지 천천히 놓습니다.'],inc:5});
+Object.assign(EX.pecDeck,{gym:'펙덱 플라이 머신 (원판식)',find:'앉아서 양옆 손잡이를 가슴 앞으로 모으는 머신입니다. '+PLATE});
+Object.assign(EX.facePull,{gym:'프리모션 듀얼 케이블 또는 멀티 케이블 + 로프'});
+Object.assign(EX.dbCurl,{gym:'덤벨 (1~60kg)',alt:'아틀란티스 호리존탈 바이셉스 컬 머신(원판식)도 있습니다.'});
+Object.assign(EX.ohExt,{gym:'케이블 + 로프',alt:'아틀란티스 오버헤드 트라이셉스 익스텐션 머신(핀식)이 있으니 그걸로 해도 됩니다.'});
+Object.assign(EX.rdl,{gym:'덤벨 (1~60kg)',alt:'익숙해지면 파워랙이나 스미스 머신에서 바벨로 바꿉니다.'});
+Object.assign(EX.legPressHigh,{gym:'아틀란티스 파워 레그 프레스 (45도, 원판식)',find:'하체 A의 레그 프레스와 같은 기구입니다. 이날은 발을 발판 위쪽에 둡니다. '+PLATE,inc:10});
+Object.assign(EX.seatedCurl,{gym:'아틀란티스 시티드 레그 컬 (핀식)'});
+Object.assign(EX.hipThrust,{gym:'부티빌더 힙 쓰러스트 V4 (원판식)',find:'등을 패드에 기대고 골반 위 벨트나 패드를 밀어 올리는 부티빌더 기구입니다. '+PLATE});
+EX.abductor={n:'힙 어브덕션',img:'Thigh_Abductor',eq:'엉덩이 옆 · 앉아서 다리를 바깥으로 벌리는 머신',gym:'뉴텍 힙 어브덕션/어덕션 (핀식)',
+  find:'앉아서 무릎 바깥쪽 패드를 다리로 밀어 벌리는 머신입니다. 같은 기구에서 패드 방향을 바꾸면 안쪽(어덕션)이 됩니다. 원래 넣었던 백 익스텐션 기구를 광교점에서 확인하지 못해서 이 종목으로 바꿨습니다.',
+  tips:['등을 등받이에 붙이고 엉덩이를 깊이 앉습니다.','벌린 끝에서 1초 멈추고, 모을 때 천천히 버팁니다.','상체를 살짝 앞으로 숙이면 엉덩이가 더 쓰입니다.'],s:2,r:[12,15],rest:60,inc:5};
+
+/* ---------- 추천 시작 무게 (첫날만 사용, 이후는 기록으로 계산) ----------
+   181cm 80kg, 예전에 몇 달 운동한 남성 기준의 보수적인 추정입니다. 기구마다 실제 무게감이 달라서
+   첫날 1세트를 해 보고 맞춥니다. w=[추천, 상한], 원판식은 양쪽 원판 합계 */
+const START={
+  chestPress:{w:[25,35],note:'첫날: 25kg으로 1세트 → 3회보다 더 할 수 있으면 한 칸씩 올리기'},
+  latPull:{w:[35,45],note:'첫날: 35kg으로 1세트 → 여유 있으면 한 칸씩 올리기'},
+  shoulderPress:{w:[15,25],note:'첫날: 15kg으로 시작 (원판식이면 양쪽 합 10kg)'},
+  cableRow:{w:[20,30],note:'첫날: 원판 양쪽 합 20kg (한쪽 10kg)부터'},
+  lateral:{w:[4,6],note:'덤벨 한 개 무게 4kg부터. 어깨는 가볍게 시작합니다'},
+  pushdown:{w:[15,20],note:'첫날: 15kg부터'},
+  goblet:{w:[12,16],note:'덤벨 한 개 12kg부터. 자세 연습이 목적입니다'},
+  legPress:{w:[40,60],note:'원판 양쪽 합 40kg (20kg 원판 한쪽 1장씩)부터'},
+  legExt:{w:[25,35],note:'첫날: 25kg부터'},
+  lyingCurl:{w:[20,30],note:'첫날: 20kg부터'},
+  calf:{w:[40,60],note:'레그 프레스 무게와 같거나 조금 가볍게'},
+  abCrunch:{w:[20,30],note:'첫날: 20kg부터'},
+  inclineDB:{w:[12,16],note:'덤벨 한 개 12kg부터'},
+  machineRow:{w:[20,30],note:'원판 양쪽 합 20kg (한쪽 10kg)부터'},
+  pecDeck:{w:[10,20],note:'원판 양쪽 합 10kg (한쪽 5kg)부터'},
+  facePull:{w:[10,15],note:'첫날: 10kg부터. 무게보다 끝에서 멈추는 것이 중요합니다'},
+  dbCurl:{w:[8,10],note:'덤벨 한 개 8kg부터'},
+  ohExt:{w:[10,15],note:'첫날: 10kg부터'},
+  rdl:{w:[12,16],note:'덤벨 한 개 12kg부터. 허리가 말리지 않는 무게로'},
+  legPressHigh:{w:[40,60],note:'하체 A 레그 프레스와 같은 무게부터'},
+  seatedCurl:{w:[25,35],note:'첫날: 25kg부터'},
+  hipThrust:{w:[20,40],note:'원판 양쪽 합 20kg (한쪽 10kg)부터'},
+  abductor:{w:[30,40],note:'첫날: 30kg부터'},
+  plank:{note:'첫날: 30초 버티기'}
+};
 
 /* ---------- 단계 (주차) ---------- */
 // 1~4주 적응, 5~12주 성장, 13주 회복, 이후 성장 8주 + 회복 1주 반복
@@ -241,16 +315,33 @@ const k=(dk,eid,si)=>`${dk}-${eid}-${si}`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fg=c=>c==='var(--yellow)'||c==='var(--green)'?'#12141A':'#fff';
 
-function progressHint(p,eid,e,n){
-  // 지난 기록의 모든 세트가 반복 상한에 닿았으면 증량 안내
+/* ---------- 오늘 목표 계산 (더블 프로그레션) ----------
+   첫날: 추천 시작 무게(START)로 반복 상한을 목표로 가볍게.
+   지난번 모든 세트가 반복 상한 이상: 무게 +inc, 반복 하한부터 다시.
+   아니면: 같은 무게, 세트마다 지난번보다 1회 더(상한까지).
+   회복 주: 같은 무게, 반복 하한. */
+function targetFor(p,eid,e,n,ph){
   const prev=[];
-  for(let si=0;si<n;si++){const o=D.prev[k(p.key,eid,si)]; if(o&&o.r) prev.push(o);}
-  if(!prev.length) return e.unit?'' : `<span class="badge first">첫 기록: ${e.r[1]+3}회쯤 할 수 있는 가벼운 무게로 시작</span>`;
-  if(e.inc&&prev.length>=n&&prev.every(o=>+o.r>=e.r[1])){
-    const w=Math.max(...prev.map(o=>+o.w||0));
-    return `<span class="badge up">지난번 목표 달성 → 오늘 ${w?(w+e.inc)+'kg':'+'+e.inc+'kg'}로 올리기</span>`;
+  for(let si=0;si<n;si++){const o=D.prev[k(p.key,eid,si)]; if(o&&(o.r||o.w)) prev.push(o);}
+  const st=START[eid];
+  if(!prev.length){
+    return {first:true,w:st&&st.w?st.w[0]:'',reps:Array(n).fill(ph.k==='adapt'&&!e.unit?e.r[1]:e.r[0]),
+      msg:st?st.note:''};
   }
-  return '';
+  const ws=prev.map(o=>+o.w||0), maxW=Math.max(...ws);
+  const reps=Array.from({length:n},(_,si)=>{const o=D.prev[k(p.key,eid,si)]; return o&&+o.r?+o.r:e.r[0];});
+  if(ph.k==='deload') return {w:maxW||'',reps:Array(n).fill(e.r[0]),msg:'회복 주: 같은 무게로 가볍게'};
+  if(e.inc&&prev.length>=n&&reps.every(r=>r>=e.r[1]))
+    return {up:true,w:maxW?maxW+e.inc:'',reps:Array(n).fill(e.r[0]),msg:`지난번 목표 달성 → 무게 올리기 (+${e.inc}kg)`};
+  return {w:maxW||'',reps:reps.map(r=>Math.min(e.r[1],r+1)),msg:e.unit?'지난번보다 조금 더 오래':'같은 무게로 세트마다 1회씩 더'};
+}
+function targetBox(t,e,n,ph,color){
+  const unit=e.unit||'회', wTxt=t.w!==''&&t.w!==undefined?`${t.w}kg`:(e.unit?'맨몸':'무게 찾기');
+  const same=t.reps.every(r=>r===t.reps[0]);
+  const repTxt=same?`${t.reps[0]}${unit} × ${n}세트`:t.reps.map(r=>r+unit).join(', ');
+  const cls=t.up?'up':t.first?'first':'';
+  return `<div class="target"><div class="tgt-main"><span>오늘 목표</span><b style="color:${color}">${wTxt} · ${repTxt}</b></div>
+    <div class="tgt-sub">${ph.rir}회 더 할 힘을 남기고 멈추기${t.msg?` · <span class="${cls}">${t.msg}</span>`:''}</div></div>`;
 }
 
 function render(){
@@ -273,27 +364,30 @@ function render(){
 function trainView(p,ph){
   const warm=`<div class="card warm"><h3>준비 운동 (5분)</h3>
     <p>러닝머신 빠르게 걷기 5분 → 첫 종목을 오늘 무게의 절반으로 12회 1세트.</p>
-    <p class="note">지금은 <b>${ph.name}</b>: ${ph.desc}</p></div>`;
+    <p class="note">지금은 <b>${ph.name}</b>: ${ph.desc}</p>
+    ${(()=>{const cw=week(),r=WEEK_PLAN.find(r=>cw>=r.from&&cw<=r.to);return r?`<p class="note"><b>이번 주 할 일</b>: ${r.todo}</p>`:'';})()}</div>`;
   const cards=p.ex.map(eid=>{
-    const e=EX[eid], n=setsFor(e,ph);
+    const e=EX[eid], n=setsFor(e,ph), t=targetFor(p,eid,e,n,ph);
     let allDone=true;
     const sets=Array.from({length:n},(_,si)=>{
       const key=k(p.key,eid,si), cur=D.today[key]||{}, old=D.prev[key]||{};
       if(!cur.done) allDone=false;
       const st=cur.done?`background:${p.color};border-color:${p.color};color:${fg(p.color)}`:'';
       return `<div class="setrow"><span class="idx">${si+1}</span>
-        <input class="num" inputmode="decimal" data-f="w" data-e="${eid}" data-si="${si}" value="${esc(cur.w||'')}" placeholder="${esc(old.w||'kg')}">
+        <input class="num" inputmode="decimal" data-f="w" data-e="${eid}" data-si="${si}" data-t="${esc(t.w)}" value="${esc(cur.w||'')}" placeholder="${esc(t.w!==''?t.w:(e.unit?'-':'kg'))}">
         <span class="x">×</span>
-        <input class="num" inputmode="numeric" data-f="r" data-e="${eid}" data-si="${si}" value="${esc(cur.r||'')}" placeholder="${esc(old.r||(e.unit||'회'))}">
+        <input class="num" inputmode="numeric" data-f="r" data-e="${eid}" data-si="${si}" data-t="${t.reps[si]}" value="${esc(cur.r||'')}" placeholder="${t.reps[si]}">
+        ${old.w||old.r?`<span class="was">지난번 ${esc(old.w||'-')}×${esc(old.r||'-')}</span>`:''}
         <button class="check" data-chk="${eid},${si}" style="${st}" aria-label="${si+1}세트 완료">✓</button></div>`;
     }).join('');
     return `<div class="card ${allDone?'done':''}">
-      <div class="exhead"><div><h3>${e.n}</h3><div class="eq">${e.eq}</div></div><span class="meta" style="color:${p.color}">${n} × ${e.r[0]}~${e.r[1]}${e.unit||''}</span></div>
+      <div class="exhead"><div><h3>${e.n}</h3><div class="eq">${e.eq}</div>${e.gym?`<div class="eq" style="color:var(--text)">광교점 기구: ${e.gym}</div>`:''}</div><span class="meta" style="color:${p.color}">${n} × ${e.r[0]}~${e.r[1]}${e.unit||''}</span></div>
       <div class="pics"><figure><img loading="lazy" src="img/${e.img}-0.jpg" alt="${e.n} 시작 자세"><figcaption>시작</figcaption></figure>
         <figure><img loading="lazy" src="img/${e.img}-1.jpg" alt="${e.n} 끝 자세"><figcaption>끝</figcaption></figure></div>
-      ${progressHint(p,eid,e,n)}
+      ${targetBox(t,e,n,ph,p.color)}
       <details><summary>기구 찾는 법 · 자세 포인트 ▾</summary><div class="how">
-        <p>${e.find}</p><ul>${e.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+        <p>${e.find}</p><ul>${e.tips.map(t=>`<li>${t}</li>`).join('')}</ul>${e.alt?`<p>다른 기구: ${e.alt}</p>`:''}
+        <p class="note">사진은 같은 종류 기구의 예시라서 광교점 기구와 생김새가 다를 수 있습니다.</p>
         <p>쉬는 시간 ${e.rest>=120?'2분':e.rest===90?'1분 30초':'1분'}${e.inc?` · 증량 단위 ${e.inc}kg`:''} · <a href="${YT(e.n)}" target="_blank" rel="noopener">유튜브에서 자세 영상 찾기</a></p>
       </div></details>
       <div class="labels"><span></span><span>무게(kg)</span><span></span><span>${e.unit||'횟수'}</span><span></span></div>
@@ -327,6 +421,19 @@ function logView(){
     <button class="ghost" style="width:100%" id="setweek">주차 직접 맞추기</button></div>`;
 }
 
+const WEEK_PLAN=[
+  {w:'1주',set:'2세트',rir:'3회 남김',todo:'무게 찾기. 추천 시작 무게로 해 보고, 목표 횟수를 하고도 3회보다 더 할 수 있으면 한 칸 올려서 적습니다. 이 주에 적은 무게가 기준이 됩니다.',from:1,to:1},
+  {w:'2~4주',set:'2세트',rir:'3회 남김',todo:'같은 무게로 세트마다 1회씩 늘립니다. 상한 횟수를 다 채우면 다음번에 한 칸 올립니다.',from:2,to:4},
+  {w:'5~8주',set:'2~3세트',rir:'2회 남김',todo:'세트가 1개 늘어납니다(종목별 표시). 같은 규칙으로 횟수, 무게를 올립니다.',from:5,to:8},
+  {w:'9~12주',set:'2~3세트',rir:'1회 남김',todo:'가장 힘든 구간입니다. 마지막 세트는 더 못 할 때까지 해도 됩니다(자세가 무너지면 멈춤).',from:9,to:12},
+  {w:'13주',set:'1~2세트',rir:'4회 남김',todo:'회복 주. 무게는 그대로, 반복은 하한만. 인바디를 다시 재고 다음 13주를 정합니다.',from:13,to:13}
+];
+function weekPlanTable(){
+  const cw=week();
+  return `<table><tr><th>주차</th><th>세트</th><th>힘 남기기</th><th>할 일</th></tr>${WEEK_PLAN.map(r=>{
+    const on=cw>=r.from&&cw<=r.to;
+    return `<tr style="${on?'background:var(--card2)':''}"><td><b>${r.w}</b>${on?'<br><span style="color:var(--green);font-size:11px">지금</span>':''}</td><td>${r.set}</td><td>${r.rir}</td><td>${r.todo}</td></tr>`;}).join('')}</table>`;
+}
 function infoView(ph){
   return `<div class="card info">
   <h2>이 루틴은 이렇게 짰습니다</h2>
@@ -336,13 +443,10 @@ function infoView(ph){
   <tr><td>상체 A</td><td>가슴, 등 중심 + 어깨, 삼두</td><td>월</td></tr>
   <tr><td>하체 A</td><td>허벅지 앞 중심 + 종아리, 복근</td><td>화</td></tr>
   <tr><td>상체 B</td><td>윗가슴, 등 중간, 어깨 뒤 + 팔</td><td>목</td></tr>
-  <tr><td>하체 B</td><td>엉덩이, 허벅지 뒤 + 허리, 몸통</td><td>금</td></tr></table>
+  <tr><td>하체 B</td><td>엉덩이, 허벅지 뒤 + 엉덩이 옆, 몸통</td><td>금</td></tr></table>
   <p class="note">요일은 정해져 있지 않습니다. 운동을 빠뜨려도 앱이 다음 순서를 기억하니 그다음 날 이어서 하면 됩니다. 같은 부위는 이틀 연속하지 않게 상체와 하체를 번갈아 합니다.</p>
-  <h3>기간별 강도</h3>
-  <table><tr><th>기간</th><th>세트</th><th>힘 남기기</th></tr>
-  <tr><td>1~4주 적응기</td><td>종목당 2~3세트</td><td>3회 더 할 수 있을 때 멈춤</td></tr>
-  <tr><td>5~12주 성장기</td><td>종목당 2~3세트</td><td>2회 → 1회 남김</td></tr>
-  <tr><td>13주 회복 주</td><td>세트 절반</td><td>무게 유지, 가볍게</td></tr></table>
+  <h3>주차별 계획</h3>
+  ${weekPlanTable()}
   <p>지금: <b>${week()}주차, ${ph.name}</b>. 13주 뒤에는 성장 8주 + 회복 1주를 반복하고, 그때 기록을 보고 종목을 바꾸거나 영준님 루틴 같은 부위별 분할로 넘어갈지 정합니다.</p>
   <h3>무게 올리는 규칙 (더블 프로그레션)</h3>
   <p>예를 들어 3세트 × 8~12회라면, 같은 무게로 <b>모든 세트에서 12회</b>를 채운 다음 번에 무게를 한 칸 올리고 다시 8회부터 늘려 갑니다. 지난번 목표를 채우면 운동 카드에 초록색 안내가 뜹니다.</p>
@@ -352,7 +456,7 @@ function infoView(ph){
   <li><b>부위당 주 10세트 안팎</b>: 근비대는 주간 세트 수가 늘수록 커지는 경향이 있지만, 초보는 적은 양으로도 충분히 큽니다. 그래서 적응기에는 세트를 줄였습니다.</li>
   <li><b>실패 직전까지, 하지만 매번 실패는 아님</b>: Mike Israetel(Renaissance Periodization)과 Jeff Nippard가 쓰는 "몇 회 남기기(RIR)" 방식입니다. 영준님 루틴도 같은 규칙(1~3회 남김)을 씁니다.</li>
   <li><b>회복 주</b>: 몇 주 동안 강도를 올린 뒤 한 주를 가볍게 보내는 방식도 RP 계열 프로그램의 기본 구조입니다.</li>
-  <li><b>초보는 머신부터</b>: 궤도가 정해진 머신은 자세를 배우기 쉽고 다칠 위험이 낮습니다. 헬스보이짐 광교점은 머신이 많아서 이 방식에 잘 맞습니다. 바벨 스쿼트, 벤치프레스 같은 프리웨이트는 적응기 뒤에 PT나 영상으로 자세를 확인하고 넣는 것을 권합니다.</li>
+  <li><b>초보는 머신부터</b>: 궤도가 정해진 머신은 자세를 배우기 쉽고 다칠 위험이 낮습니다. 헬스보이짐 광교점에는 파나타, 아틀란티스, 로저스, 부티빌더, 뉴텍, 테크노짐 머신이 있어서(공식 블로그 2024~2026 사진과 영상 기준) 종목마다 실제 기구 이름을 적어 두었습니다. 처음엔 핀을 꽂는 머신(뉴텍, 테크노짐)이 무게 조절이 쉽습니다. 바벨 스쿼트, 벤치프레스 같은 프리웨이트는 적응기 뒤에 PT나 영상으로 자세를 확인하고 넣는 것을 권합니다.</li>
   </ul>
   <h3>영준님 루틴과 다른 점</h3>
   <p>영준님 루틴은 8일을 한 바퀴로 도는 상급자용 부위별 분할이고, 팔과 어깨 비중이 높고 하체는 8일에 2번입니다. 이 루틴은 같은 기록 방식(무게 × 횟수, 지난 기록 표시, 몇 회 남기기)을 쓰되, 전신을 주 2회씩 고르게 돌리도록 바꿨습니다.</p>
@@ -390,10 +494,11 @@ document.addEventListener('click',ev=>{
   else if(t.dataset.chk){
     const [eid,si]=t.dataset.chk.split(','); const key=k(p.key,eid,+si);
     const cur=D.today[key]||{};
-    // 빈 칸이면 지난 기록을 그대로 채워 넣음
-    const old=D.prev[key]||{};
+    // 빈 칸이면 오늘 목표값(회색 숫자)을 그대로 채워 넣음
+    const wi=document.querySelector(`input[data-f="w"][data-e="${eid}"][data-si="${si}"]`);
+    const ri=document.querySelector(`input[data-f="r"][data-e="${eid}"][data-si="${si}"]`);
     const nowDone=!cur.done;
-    D.today[key]=Object.assign({},cur,{done:nowDone,w:cur.w||old.w||'',r:cur.r||old.r||''});
+    D.today[key]=Object.assign({},cur,{done:nowDone,w:cur.w||(wi&&wi.dataset.t)||'',r:cur.r||(ri&&ri.dataset.t)||''});
     save();render();
     if(nowDone){const e=EX[eid],n=setsFor(e,phaseOf(week()));startTimer(e.rest,+si+1<n?`${e.n} ${+si+2}세트 전 휴식`:'다음 종목 전 휴식');}
   }
