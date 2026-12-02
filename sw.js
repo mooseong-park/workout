@@ -1,5 +1,5 @@
 // 오프라인용 캐시: 헬스장에서 신호가 약해도 열리게 한다.
-const V = 'workout-v3';
+const V = 'workout-v4';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png'])));
